@@ -11,6 +11,7 @@ interface LanguageSelectorProps {
 export default function LanguageSelector({ onLanguageSelect }: LanguageSelectorProps) {
   const [selectedLanguage, setSelectedLanguage] = useState<Language | null>(null);
   const [hoveredLanguage, setHoveredLanguage] = useState<string | null>(null);
+  const [showAllLanguages, setShowAllLanguages] = useState(false);
 
   const handleLanguageSelect = (language: Language) => {
     setSelectedLanguage(language);
@@ -41,7 +42,7 @@ export default function LanguageSelector({ onLanguageSelect }: LanguageSelectorP
 
         {/* Language Grid - Simplified */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 animate-slide-up">
-          {supportedLanguages.slice(0, 8).map((language, index) => (
+          {supportedLanguages.slice(0, showAllLanguages ? supportedLanguages.length : 8).map((language, index) => (
             <button
               key={language.code}
               onClick={() => handleLanguageSelect(language)}
@@ -63,10 +64,10 @@ export default function LanguageSelector({ onLanguageSelect }: LanguageSelectorP
         </div>
 
         {/* Show More Languages */}
-        {supportedLanguages.length > 8 && (
+        {supportedLanguages.length > 8 && !showAllLanguages && (
           <button
-            onClick={() => setShowTextInput(!showTextInput)}
-            className="text-sm text-neutral-600 hover:text-mandi-green mb-8"
+            onClick={() => setShowAllLanguages(true)}
+            className="text-sm text-neutral-600 hover:text-mandi-green mb-8 transition-colors"
           >
             + {supportedLanguages.length - 8} more languages
           </button>

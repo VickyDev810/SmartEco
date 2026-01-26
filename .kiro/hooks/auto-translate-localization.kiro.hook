@@ -1,0 +1,27 @@
+{
+  "enabled": true,
+  "name": "Auto-Translate Localization Files",
+  "description": "Monitors changes to localization files (.json, .yaml, .yml) and automatically generates translations for all configured target languages while maintaining context and locale-specific conventions",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.json",
+      "*.yaml",
+      "*.yml",
+      "**/locales/**/*",
+      "**/i18n/**/*",
+      "**/translations/**/*",
+      ".tsx",
+      ".js",
+      ".ts",
+      ".jsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Analyze the changes in the edited localization file. Identify any new or modified text content in the primary language. For each change, generate accurate translations for all configured target languages, ensuring translations maintain proper context, meaning, and adhere to locale-specific conventions. Update the corresponding translation files with the new content."
+  },
+  "workspaceFolderName": "SmartEco",
+  "shortName": "auto-translate-localization"
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Home page -->
+  <url>
+    <loc>https://your-domain.com/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Vendor marketplace -->
+  <url>
+    <loc>https://your-domain.com/marketplace</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Voice registration flow -->
+  <url>
+    <loc>https://your-domain.com/registration</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- API health check (optional, crawlers usually ignore) -->
+  <url>
+    <loc>https://your-domain.com/api/health</loc>
+    <changefreq>hourly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>

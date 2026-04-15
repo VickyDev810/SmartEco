@@ -1,0 +1,10 @@
+# robots.txt – SmartEco
+# Allow all major search engines
+User-agent: *
+Allow: /
+
+# Prevent crawling of API endpoints (optional)
+Disallow: /api/
+
+# Sitemap – replace with your actual URL
+Sitemap: https://your-domain.com/sitemap.xml
